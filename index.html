@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Open My Heart ❤️</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ffe6f2,#ffe0cc);
+text-align:center;
+padding:30px;
+overflow:hidden;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:500px;
+margin:auto;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+position:relative;
+z-index:2;
+animation:fadeIn 1s ease;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#e6004c;
+}
+
+h1,h2{
+color:#ff4d6d;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:float 6s linear infinite;
+opacity:0.6;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);}
+100%{transform:translateY(-10vh) scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+<h1>❤️ Open My Heart ❤️</h1>
+<p>Click below to read my heart...</p>
+<button onclick="step1()">Open</button>
+</div>
+
+<script>
+
+function step1(){
+document.getElementById("content").innerHTML=
+`<h2>💌 Dear Sumi</h2>
+<p>Something is written from my heart...</p>
+<button onclick="step2()">Continue</button>`;
+}
+
+function step2(){
+document.getElementById("content").innerHTML=
+`<h2>🥺 I'm Sorry</h2>
+<p>I am sorry my cute Sumi ❤️</p>
+<button onclick="step3()">Forgive Me?</button>`;
+}
+
+function step3(){
+
+document.getElementById("content").innerHTML=`
+<h2>❤️ My Love For You</h2>
+<div id="love"></div>
+<h2 id="final"></h2>
+<div id="btns"></div>
+`;
+
+let i = 1;
+function writeLove(){
+if(i<=25){
+document.getElementById("love").innerHTML +=
+"<p>I Love You My Jan Sumi ❤️</p>";
+i++;
+setTimeout(writeLove,80);
+}else{
+document.getElementById("final").innerHTML=
+"💍 Will you be my children’s mom?";
+
+document.getElementById("btns").innerHTML=
+`<button onclick="yes()">Yes ❤️</button>
+<button onclick="no()">No 💔</button>`;
+}
+}
+writeLove();
+}
+
+function yes(){
+document.getElementById("content").innerHTML=`
+<h1>🎉 She Said YES! 🎉</h1>
+<p>You made my whole world complete ❤️</p>
+`;
+hearts();
+}
+
+function no(){
+document.getElementById("content").innerHTML=`
+<h1>💔 It's Okay</h1>
+<p>I still respect you ❤️</p>
+`;
+hearts();
+}
+
+function hearts(){
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*30)+"px";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+}
+
+</script>
+
+</body>
+</html>
